@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Case File</title>
+
+<style>
+/* ------------------- Body ------------------- */
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #0a0a0a 0%, #000 80%);
+    color: #eaeaea;
+    font-family: 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    cursor: url('https://cdn-icons-png.flaticon.com/512/25/25694.png'), auto; /* magnifying glass cursor */
+}
+
+/* ------------------- Container ------------------- */
+.container {
+    text-align: center;
+    max-width: 600px;
+    padding: 30px;
+    background: rgba(10,10,10,0.85);
+    border: 1px solid #333;
+    box-shadow: 0 0 50px rgba(255,0,0,0.2);
+    border-radius: 10px;
+    position: relative;
+    animation: flickerLamp 3s infinite alternate;
+}
+
+/* ------------------- Countdown ------------------- */
+h1 {
+    letter-spacing: 3px;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+}
+
+#countdown {
+    font-size: 90px;
+    opacity: 1;
+    transition: opacity 1s ease;
+    text-shadow: 0 0 20px #ff1a4d, 0 0 40px #ff1a4d;
+}
+
+#freeze {
+    display: none;
+    font-size: 20px;
+    opacity: 0.8;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* ------------------- Puzzle Section ------------------- */
+#puzzle {
+    display: none;
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    font-family: 'Courier New', monospace;
+}
+
+.clue {
+    background: rgba(255,255,255,0.05);
+    border-left: 3px solid #888;
+    padding: 12px;
+    margin: 12px 0;
+    text-align: left;
+    color: #cfcfcf;
+    font-size: 1.05rem;
+    text-shadow: 0 0 2px #000;
+    display: inline-block;
+    animation: flickerNote 1.5s infinite alternate;
+    transform-origin: top left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    position: relative;
+}
+
+/* ------------------- Magnifying-glass hover ------------------- */
+.clue:hover {
+    transform: scale(1.08) rotate(0deg);
+    background: rgba(255,255,255,0.15);
+    box-shadow: 0 0 20px #fff;
+    z-index: 2;
+}
+
+/* ------------------- Input & Button ------------------- */
+input {
+    margin-top: 20px;
+    padding: 10px;
+    width: 80%;
+    background: #000;
+    color: #fff;
+    border: 1px solid #555;
+    font-family: 'Courier New', monospace;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #111;
+    color: #fff;
+    border: 1px solid #777;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* Secret button */
+#secretBtn {
+    display: none;
+    margin-top: 40px;
+    position: relative;
+    animation: glow 2s infinite;
+}
+
+/* ------------------- Glow & Sparkles ------------------- */
+@keyframes glow {
+    0% { box-shadow: 0 0 5px #fff; }
+    50% { box-shadow: 0 0 20px #fff; }
+    100% { box-shadow: 0 0 5px #fff; }
+}
+
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff, transparent);
+    animation: sparkle 1.8s linear forwards;
+}
+
+@keyframes sparkle {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-50px); opacity: 0; }
+}
+
+/* ------------------- Flicker Notes & Lamp ------------------- */
+@keyframes flickerNote {
+    0% { opacity: 0.85; transform: rotate(-1deg); }
+    50% { opacity: 0.95; transform: rotate(1deg); }
+    100% { opacity: 0.85; transform: rotate(-1deg); }
+}
+
+@keyframes flickerLamp {
+    0% { box-shadow: 0 0 50px rgba(255,0,0,0.15); }
+    50% { box-shadow: 0 0 60px rgba(255,0,0,0.25); }
+    100% { box-shadow: 0 0 50px rgba(255,0,0,0.15); }
+}
+
+/* ------------------- Fade in ------------------- */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* ------------------- Floating Dust ------------------- */
+.dust {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    animation: dustMove 6s linear infinite;
+}
+
+@keyframes dustMove {
+    0% { transform: translate(0,0); opacity: 0; }
+    50% { transform: translate(50px,-50px); opacity: 0.5; }
+    100% { transform: translate(-50px,-100px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="countdown">23</div>
+    <div id="freeze">⭐ Time pauses for a moment</div>
+
+    <div id="puzzle">
+        <h1>Detective Elta7foun</h1>
+
+        <p>
+            Since we won't meet, and solve puzzles together, you do it for the glory.<br><br>
+            I wanted to give you something physical, but this is what I could give without holding back.<br><br>
+            Every year matters.<br>
+            So do you.
+        </p>
+
+        <div class="clue">
+            Case note #1: The answer is something you were called, not something you chose.
+        </div>
+
+        <div class="clue">
+            Case note #2: It sounds ridiculous out loud. That’s how you know it’s right.
+        </div>
+
+        <div class="clue">
+            Case note #3: 9 letters. Unique word. It has a 7 in it.
+        </div>
+
+        <input id="password" type="text" placeholder="Enter the password">
+        <br>
+        <button onclick="checkPassword()">Submit</button>
+
+        <div id="result" style="margin-top:20px;"></div>
+
+        <button id="secretBtn" onclick="goSecret()">Go to your secret gift 🎁</button>
+    </div>
+
+</div>
+
+<audio id="typeSound" src="typewriter.mp3"></audio>
+
+<script>
+/* ------------------- Countdown ------------------- */
+let count = 23;
+const countdown = document.getElementById("countdown");
+const freeze = document.getElementById("freeze");
+const puzzle = document.getElementById("puzzle");
+const secretBtn = document.getElementById("secretBtn");
+
+const timer = setInterval(() => {
+    count--;
+    countdown.textContent = count;
+
+    if (count === 0) {
+        clearInterval(timer);
+        countdown.style.opacity = 0;
+        freeze.style.display = "block";
+
+        setTimeout(() => {
+            countdown.style.display = "none";
+            freeze.style.display = "none";
+            puzzle.style.display = "block";
+        }, 2000);
+    }
+}, 120);
+
+/* ------------------- Typing sound ------------------- */
+const passwordInput = document.getElementById("password");
+const typeSound = document.getElementById("typeSound");
+
+passwordInput.addEventListener("keypress", () => {
+    typeSound.currentTime = 0;
+    typeSound.play();
+});
+
+/* ------------------- Password check ------------------- */
+function checkPassword() {
+    const input = document.getElementById("password").value.trim().toLowerCase();
+    const correct = "elta7foun";
+    const result = document.getElementById("result");
+
+    if (input === correct) {
+        result.textContent = "Case solved, ya t7foun.";
+        secretBtn.style.display = "inline-block";
+        startSparkles();
+        startDust();
+        randomRotateNotes();
+    } else {
+        result.textContent = "Nope. Try again, detective Katkouta.";
+    }
+}
+
+/* ------------------- Sparkles ------------------- */
+function startSparkles() {
+    setInterval(() => {
+        const s = document.createElement("span");
+        s.className = "sparkle";
+        s.style.left = Math.random() * 120 + "px";
+        s.style.bottom = "0px";
+        secretBtn.appendChild(s);
+        setTimeout(() => s.remove(), 1800);
+    }, 400);
+}
+
+/* ------------------- Floating Dust ------------------- */
+function startDust() {
+    for(let i=0;i<15;i++){
+        const d = document.createElement("div");
+        d.className = "dust";
+        d.style.left = Math.random() * window.innerWidth + "px";
+        d.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(d);
+        setInterval(() => { d.remove(); }, 6000);
+    }
+}
+
+/* ------------------- Rotate Clues Slightly ------------------- */
+function randomRotateNotes() {
+    document.querySelectorAll('.clue').forEach(clue => {
+        const rotate = (Math.random() * 6 - 3).toFixed(2); // -3 to 3 deg
+        clue.style.transform = `rotate(${rotate}deg)`;
+    });
+}
+
+/* ------------------- Redirect ------------------- */
+function goSecret() {
+    window.location.href = "https://bananare9da.github.io/Bizbiz/";
+}
+</script>
+
+</body>
+</html>
